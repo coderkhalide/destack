@@ -14,10 +14,10 @@
     "tailwind"
   ],
   "scripts": {
-    "dev": "rollup -c -w",
-    "build": "rollup -c",
-    "build:react": "../lib/node_modules/.bin/tsc ./server/react.ts --outDir ./build/custom --esModuleInterop true --skipLibCheck",
-    "start:react": "node ./build/custom/react.js",
+    "dev": "node init && rollup -c -w",
+    "build": "node init && rollup -c",
+    "build:react": "node init && ../lib/node_modules/.bin/tsc ./server/react.ts --outDir ./build/custom --esModuleInterop true --skipLibCheck",
+    "start:react": "node init && node ./build/custom/react.js",
     "export": "npm run prepublishOnly && zip -r export.zip . && npm run postpublish",
     "check:types": "../lib/node_modules/.bin/tsc --noEmit",
     "publish:alpha": "node scripts/patch-version.js patch alpha && npm publish --tag alpha && node scripts/patch-version.js undo",
